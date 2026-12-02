@@ -243,11 +243,11 @@ packages:
     dependency: transitive
     description:
       path: "."
-      ref: "v0.4.3"
-      resolved-ref: "d92acf0810e6879db1e29b85f3bd4659115e584e"
+      ref: "v0.4.4"
+      resolved-ref: "483039bf41ce4ae9ec96714e9535ae80af374461"
       url: "https://github.com/linagora/linagora-design-flutter.git"
     source: git
-    version: "0.4.3"
+    version: "0.4.4"
   linkify:
     dependency: transitive
     description:
