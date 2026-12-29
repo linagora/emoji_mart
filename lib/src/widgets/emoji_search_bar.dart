@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_emoji_mart/flutter_emoji_mart.dart';
-import 'package:linagora_design_flutter/colors/linagora_ref_colors.dart';
-import 'package:linagora_design_flutter/colors/linagora_sys_colors.dart';
 
 class EmojiSearchBar extends StatefulWidget {
   const EmojiSearchBar({
@@ -32,6 +30,7 @@ class _EmojiSearchBarState extends State<EmojiSearchBar> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Material(
@@ -47,20 +46,20 @@ class _EmojiSearchBarState extends State<EmojiSearchBar> {
             decoration: InputDecoration(
               filled: true,
               contentPadding: const EdgeInsets.all(12.0),
-              fillColor: LinagoraSysColors.material().surface,
+              fillColor: colors.surfaceContainerHighest,
               border: OutlineInputBorder(
                 borderSide: BorderSide.none,
                 borderRadius: BorderRadius.circular(24),
               ),
               hintText: widget.configuration.i18n.searchHintText,
               hintStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: LinagoraRefColors.material().neutral[60],
+                    color: colors.onSurfaceVariant,
                   ),
               floatingLabelBehavior: FloatingLabelBehavior.never,
               prefixIcon: Icon(
                 Icons.search_outlined,
                 size: 24,
-                color: LinagoraRefColors.material().neutral[60],
+                color: colors.onSurfaceVariant,
               ),
               suffixIcon: ValueListenableBuilder(
                 valueListenable: controller,
@@ -75,7 +74,7 @@ class _EmojiSearchBarState extends State<EmojiSearchBar> {
                   child: Icon(
                     Icons.close,
                     size: 24,
-                    color: LinagoraRefColors.material().neutral[60],
+                    color: colors.onSurfaceVariant,
                   ),
                 ),
               ),
