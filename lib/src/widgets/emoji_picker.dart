@@ -1,7 +1,6 @@
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_emoji_mart/flutter_emoji_mart.dart';
-import 'package:linagora_design_flutter/linagora_design_flutter.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
@@ -163,6 +162,7 @@ class _EmojiPickerState extends State<EmojiPicker>
   }
 
   Widget _buildTabBar(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return SizedBox(
       height: 48,
       child: ListView.builder(
@@ -201,8 +201,8 @@ class _EmojiPickerState extends State<EmojiPicker>
                               categories[index].id,
                             ),
                             color: visibleIndex == index
-                                ? LinagoraSysColors.material().primary
-                                : LinagoraRefColors.material().tertiary[30],
+                                ? colors.primary
+                                : colors.onSurfaceVariant,
                             size: 20,
                           ),
                         ),
@@ -212,7 +212,7 @@ class _EmojiPickerState extends State<EmojiPicker>
                         height: 3,
                         decoration: BoxDecoration(
                           color: visibleIndex == index
-                              ? LinagoraSysColors.material().primary
+                              ? colors.primary
                               : Colors.transparent,
                           borderRadius: const BorderRadius.only(
                             topLeft: Radius.circular(
